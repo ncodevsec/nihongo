@@ -1,6 +1,8 @@
 // N5 vocabulary — the complete Minna no Nihongo I (Lessons 1–25) word list,
 // transcribed from the source PDF. [word, reading, bengali, english, lesson]
 
+import { toRomaji } from "../../lib/romaji.js";
+
 const RAW = [
   // Lesson 1
   ["わたし", "わたし", "আমি", "I", "lesson1"],
@@ -1156,6 +1158,7 @@ export const N5_VOCAB = RAW.map(([word, reading, bn, en, category, fixedId]) => 
   id: fixedId ?? `vocab-n5-${nextIndex++}`,
   kanji: word,
   reading,
+  romaji: toRomaji(reading),
   meaning: bn,
   meaningEn: en,
   category,

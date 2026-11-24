@@ -12,6 +12,7 @@ import GroupCategoryTabs from "./GroupCategoryTabs.jsx";
 import { vocabKanjiGroupCounts } from "../lib/categoryCounts.js";
 import { RADICAL_CATEGORIES, radicalKeyOf } from "../data/kanji-radicals.js";
 import Furigana from "./Furigana.jsx";
+import { normalizeRomaji } from "../lib/romaji.js";
 
 const PAGE_SIZE = 60;
 const VIEW_KEY = "nihongo-list-view-v1";
@@ -181,6 +182,7 @@ export default function Reference({
 
 	const filtered = useMemo(() => {
 		const q = debouncedQuery.trim().toLowerCase();
+		const qr = normalizeRomaji(q);
 		return kanjiData.filter((k) => {
 			if (
 				selectedCategories.length > 0 &&
@@ -193,7 +195,8 @@ export default function Reference({
 				k.kanji.toLowerCase().includes(q) ||
 				k.reading.toLowerCase().includes(q) ||
 				k.meaning.toLowerCase().includes(q) ||
-				(k.meaningEn && k.meaningEn.toLowerCase().includes(q))
+				(k.meaningEn && k.meaningEn.toLowerCase().includes(q)) ||
+				(qr && k.romaji && normalizeRomaji(k.romaji).includes(qr))
 			);
 		});
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -381,6 +384,9 @@ export default function Reference({
 												k.reading
 											)}
 										</span>
+										{k.romaji && (
+											<span className="font-mono text-[10px] text-ink-muted dark:text-night-ink-muted mt-1 break-words">{k.romaji}</span>
+										)}
 										{showMeaning && (
 											<span className="font-bengali text-[11px] leading-snug text-ink-muted dark:text-night-ink-muted mt-1.5 line-clamp-2 break-words">
 												{meaningText(k)}
@@ -441,21 +447,27 @@ export default function Reference({
 								key={k.id}
 								className={`grid ${gridCols} gap-2 px-3 py-2.5 items-start hover:bg-washi dark:hover:bg-night`}
 							>
-								{showWord && (
-									<span className="font-mincho text-lg leading-snug text-ink dark:text-night-ink break-words">
-										<Furigana
-											text={k.kanji}
-											reading={k.reading}
-											show={settings.showFurigana}
-											level={level}
-										/>
-									</span>
-								)}
-								{!showWord && (
-									<span className="font-mincho text-md leading-snug text-ink dark:text-night-ink break-words">
-										{k.reading}
-									</span>
-								)}
+								<span className="min-w-0">
+									{showWord ? (
+										<span className="block font-mincho text-lg leading-snug text-ink dark:text-night-ink break-words">
+											<Furigana
+												text={k.kanji}
+												reading={k.reading}
+												show={settings.showFurigana}
+												level={level}
+											/>
+										</span>
+									) : (
+										<span className="block font-mincho text-md leading-snug text-ink dark:text-night-ink break-words">
+											{k.reading}
+										</span>
+									)}
+									{k.romaji && (
+										<span className="block font-mono text-[11px] text-ink-muted dark:text-night-ink-muted break-words">
+											{k.romaji}
+										</span>
+									)}
+								</span>
 								{showMeaning && (
 									<span className="font-bengali text-xs leading-snug text-ink dark:text-night-ink break-words">
 										{meaningText(k)}

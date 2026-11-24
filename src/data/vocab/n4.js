@@ -5,6 +5,8 @@
 // as given in the source; where a word has multiple meanings, all are kept.
 // [word, reading, bengali, english, lesson]
 
+import { toRomaji } from "../../lib/romaji.js";
+
 const RAW = [
   // Lesson 26
   ["見ます、診ます", "みます", "দেখা,পরীক্ষা করে দেখা", "Take a look,check", "lesson26"],
@@ -993,6 +995,7 @@ export const N4_VOCAB = RAW.map(([word, reading, bn, en, category], i) => ({
   id: `vocab-n4-${i}`,
   kanji: word,
   reading,
+  romaji: toRomaji(reading),
   meaning: bn,
   meaningEn: en,
   category,

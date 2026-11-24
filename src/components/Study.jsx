@@ -380,6 +380,11 @@ export default function Study({
 									{card.reading}
 								</div>
 							)}
+							{isVocab && reverse && card.romaji && (
+								<div className="font-mono text-sm text-ink-muted dark:text-night-ink-muted">
+									{card.romaji}
+								</div>
+							)}
 							{!isVocab && reverse && !settings.showFurigana && (
 								<div className="font-mincho text-2xl text-ai dark:text-ai-glow">
 									{card.reading}
@@ -402,6 +407,11 @@ export default function Study({
 							{!isVocab && !reverse && (
 								<div className="font-mincho text-3xl sm:text-4xl text-ai dark:text-ai-glow text-center">
 									{card.reading}
+								</div>
+							)}
+							{isVocab && !reverse && card.romaji && (
+								<div className="font-mono text-sm text-ink-muted dark:text-night-ink-muted">
+									{card.romaji}
 								</div>
 							)}
 							{showMeaning ? (
