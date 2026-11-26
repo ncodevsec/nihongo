@@ -502,99 +502,90 @@ export default function GrammarStudy({
 		</span>
 	) : null;
 
-	const faceInner = "h-[260px] overflow-y-auto flex flex-col items-center justify-center gap-2.5 py-8 px-4";
+	const faceInner =
+		"h-[260px] overflow-y-auto flex flex-col items-center justify-center gap-2.5 py-8 px-4";
 	const transformFront = (
 		<div className={faceInner}>
 			<>
-								<>
-									{formTag}
-									{reverse ? (
-										<>
-											<div
-												style={fitStyle(
-													point.transformedForm,
-													3,
-												)}
-												className="font-mincho text-ink dark:text-night-ink text-center whitespace-nowrap"
-											>
-												{point.transformedForm}
-											</div>
-											<span className="font-bengali text-xs text-ink-muted dark:text-night-ink-muted mt-2">
-												{T("tapToRevealForm")}
-											</span>
-										</>
-									) : (
-										<>
-											<div
-												style={fitStyle(
-													point.mainForm,
-													3,
-												)}
-												className="font-mincho text-ink dark:text-night-ink text-center whitespace-nowrap"
-											>
-												{point.mainForm}
-											</div>
-											<span className="font-bengali text-xs text-ink-muted dark:text-night-ink-muted mt-2">
-												{T("tapToRevealForm")}
-											</span>
-										</>
-									)}
-								</>
+				<>
+					{formTag}
+					{reverse ? (
+						<>
+							<div
+								style={fitStyle(point.transformedForm, 3)}
+								className="font-mincho text-ink dark:text-night-ink text-center whitespace-nowrap"
+							>
+								{point.transformedForm}
+							</div>
+							<span className="font-bengali text-xs text-ink-muted dark:text-night-ink-muted mt-2">
+								{T("tapToRevealForm")}
+							</span>
+						</>
+					) : (
+						<>
+							<div
+								style={fitStyle(point.mainForm, 3)}
+								className="font-mincho text-ink dark:text-night-ink text-center whitespace-nowrap"
+							>
+								{point.mainForm}
+							</div>
+							<span className="font-bengali text-xs text-ink-muted dark:text-night-ink-muted mt-2">
+								{T("tapToRevealForm")}
+							</span>
+						</>
+					)}
+				</>
 			</>
 		</div>
 	);
 	const transformBack = (
 		<div className={faceInner}>
-			<>								<>
-									{/* 1 — the word this card started from, small, with its meaning */}
-									<div className="flex flex-wrap items-baseline justify-center gap-x-2 text-center">
-										<span
-											lang="ja"
-											className="font-mincho text-base text-ink-muted dark:text-night-ink-muted"
-										>
-											{point.mainForm}
+			<>
+				{" "}
+				<>
+					{/* 1 — the word this card started from, small, with its meaning */}
+					<div className="flex flex-wrap items-baseline justify-center gap-x-2 text-center">
+						<span
+							lang="ja"
+							className="font-mincho text-base text-ink-muted dark:text-night-ink-muted"
+						>
+							{point.mainForm}
+						</span>
+						{point.meaningBn && (
+							<span className="font-bengali text-sm text-ink-muted dark:text-night-ink-muted">
+								— {point.meaningBn}
+							</span>
+						)}
+					</div>
+					{/* 2 — the transformed word: the focus of the card, always one line */}
+					<div
+						lang="ja"
+						style={fitStyle(point.transformedForm, 2.5)}
+						className="font-mincho font-semibold text-ink dark:text-night-ink text-center whitespace-nowrap"
+					>
+						{point.transformedForm}
+					</div>
+					{/* 3 — other accepted forms, small (only when there are any) */}
+					{point.alternates?.length > 0 && (
+						<div
+							lang="ja"
+							className="flex flex-wrap items-baseline justify-center gap-x-3 font-mincho text-[13px] text-ink-muted dark:text-night-ink-muted text-center"
+						>
+							{point.alternates.map((alt, i) => (
+								<span key={alt} className="whitespace-nowrap">
+									{i > 0 && (
+										<span className="mr-3 opacity-60">
+											／
 										</span>
-										{point.meaningBn && (
-											<span className="font-bengali text-sm text-ink-muted dark:text-night-ink-muted">
-												— {point.meaningBn}
-											</span>
-										)}
-									</div>
-									{/* 2 — the transformed word: the focus of the card, always one line */}
-									<div
-										lang="ja"
-										style={fitStyle(
-											point.transformedForm,
-											2.5,
-										)}
-										className="font-mincho font-semibold text-ink dark:text-night-ink text-center whitespace-nowrap"
-									>
-										{point.transformedForm}
-									</div>
-									{/* 3 — other accepted forms, small (only when there are any) */}
-									{point.alternates?.length > 0 && (
-										<div
-											lang="ja"
-											className="flex flex-wrap items-baseline justify-center gap-x-3 font-mincho text-[13px] text-ink-muted dark:text-night-ink-muted text-center"
-										>
-											{point.alternates.map((alt, i) => (
-												<span
-													key={alt}
-													className="whitespace-nowrap"
-												>
-													{i > 0 && (
-														<span className="mr-3 opacity-60">
-															／
-														</span>
-													)}
-													{alt}
-												</span>
-											))}
-										</div>
 									)}
-									{/* 4 — the form tag */}
-									<div className="mt-1">{formTag}</div>
-								</>
+									{alt}
+								</span>
+							))}
+						</div>
+					)}
+					{/* 4 — the form tag */}
+					<div className="mt-1">{formTag}</div>
+				</>
 			</>
 		</div>
 	);
@@ -720,67 +711,63 @@ export default function GrammarStudy({
 	}
 
 	const ruleFront = (
-						<div className="px-4 sm:px-5 pb-4">
-							{/* Front: the rule itself — structure and explanation */}
-							<div className="font-bengali text-xs font-bold uppercase tracking-wide text-shu dark:text-shu-glow mb-2">
-								{T("grammarDescription")}
-							</div>
-							<div className="min-h-[200px] max-h-[26rem] overflow-y-auto pr-1">
-								<Markdown text={point.explanationMd} lang={lang} />
-							</div>
-							{/* <div className="border-t border-ai-line dark:border-night-line px-4 sm:px-5 py-3 text-center">
+		<div className="px-4 sm:px-5 pb-4">
+			{/* Front: the rule itself — structure and explanation */}
+			<div className="font-bengali text-xs font-bold uppercase tracking-wide text-shu dark:text-shu-glow mb-2">
+				{T("grammarDescription")}
+			</div>
+			<div className="min-h-[200px] max-h-[26rem] overflow-y-auto pr-1">
+				<Markdown text={point.explanationMd} lang={lang} />
+			</div>
+			{/* <div className="border-t border-ai-line dark:border-night-line px-4 sm:px-5 py-3 text-center">
 								<span className="font-bengali text-xs text-ink-muted dark:text-night-ink-muted">
 									{T("tapToRevealExamples")}
 								</span>
 							</div> */}
-						</div>
+		</div>
 	);
 	const ruleBack = (
-						
-						<div className="px-4 sm:px-5 min-h-[250px] max-h-[300px]">
-							{point.examples.length > 0 ? (
-								<>
-									<div className="font-bengali text-xs font-bold uppercase tracking-wide text-shu dark:text-shu-glow mb-2">
-										{T("grammarExamples")}
+		<div className="px-4 sm:px-5 min-h-[250px] max-h-[300px]">
+			{point.examples.length > 0 ? (
+				<>
+					<div className="font-bengali text-xs font-bold uppercase tracking-wide text-shu dark:text-shu-glow mb-2">
+						{T("grammarExamples")}
+					</div>
+					<div className="space-y-3 overflow-y-auto">
+						{point.examples.map((ex, ei) => (
+							<div
+								key={ei}
+								className={
+									ei > 0
+										? "pt-3 border-t border-ai-line dark:border-night-line"
+										: ""
+								}
+							>
+								{ex.note && (
+									<div className="font-bengali text-[11px] italic text-ink-muted dark:text-night-ink-muted mb-1">
+										({ex.note})
 									</div>
-									<div className="space-y-3 overflow-y-auto">
-										{point.examples.map((ex, ei) => (
-											<div
-												key={ei}
-												className={
-													ei > 0
-														? "pt-3 border-t border-ai-line dark:border-night-line"
-														: ""
-												}
-											>
-												{ex.note && (
-													<div className="font-bengali text-[11px] italic text-ink-muted dark:text-night-ink-muted mb-1">
-														({ex.note})
-													</div>
-												)}
-												<div className="font-mincho text-sm text-ink dark:text-night-ink leading-snug">
-													<LeveledKanji
-														text={ex.jp}
-														level={level}
-													/>
-												</div>
-												{ex.meaningBn && (
-													<div className="font-bengali text-sm text-ink-muted dark:text-night-ink-muted mt-1">
-														{ex.meaningBn}
-													</div>
-												)}
-											</div>
-										))}
-									</div>
-								</>
-							) : (
-								<div className="text-center py-6">
-									<span className="font-bengali text-xs text-ink-muted dark:text-night-ink-muted">
-										{T("noResults")}
-									</span>
+								)}
+								<div className="font-mincho text-sm text-ink dark:text-night-ink leading-snug">
+									<LeveledKanji text={ex.jp} level={level} />
 								</div>
-							)}
-						</div>
+								{ex.meaningBn && (
+									<div className="font-bengali text-sm text-ink-muted dark:text-night-ink-muted mt-1">
+										{ex.meaningBn}
+									</div>
+								)}
+							</div>
+						))}
+					</div>
+				</>
+			) : (
+				<div className="text-center py-6">
+					<span className="font-bengali text-xs text-ink-muted dark:text-night-ink-muted">
+						{T("noResults")}
+					</span>
+				</div>
+			)}
+		</div>
 	);
 
 	return (
@@ -806,6 +793,65 @@ export default function GrammarStudy({
 				/>
 			</div>
 
+			{/* Card Switcher Buttons */}
+			<div className="my-4 flex gap-6 items-center justify-center mt-6">
+				<button
+					onClick={goPrev}
+					aria-label={T("prevCard")}
+					title={T("prevCard")}
+					className="w-10 h-10 flex items-center justify-center rounded-full border border-ai-line dark:border-night-line text-ink dark:text-night-ink hover:border-shu hover:text-shu hover:bg-shu-soft dark:hover:border-shu-glow dark:hover:text-shu-glow dark:hover:bg-night-line active:scale-[0.96] transition-all shadow-sm"
+				>
+					<svg
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						strokeWidth="2.25"
+						strokeLinecap="round"
+						strokeLinejoin="round"
+						className="w-6 h-6"
+						aria-hidden="true"
+					>
+						<polyline points="15 18 9 12 15 6" />
+					</svg>
+				</button>
+				<div className="flex items-center justify-center gap-5 text-gray-300">
+					{[
+						"w-1 h-1",
+						"w-2 h-2",
+						"w-3 h-3",
+						"w-2 h-2",
+						"w-1 h-1",
+					].map((size, i) => (
+						<svg
+							key={i}
+							className={size}
+							viewBox="0 0 2 2"
+							fill="currentColor"
+						>
+							<circle cx="1" cy="1" r="1" />
+						</svg>
+					))}
+				</div>
+				<button
+					onClick={goNext}
+					aria-label={T("nextCard")}
+					title={T("nextCard")}
+					className="w-10 h-10 flex items-center justify-center rounded-full border border-ai-line dark:border-night-line text-ink dark:text-night-ink hover:border-shu hover:text-shu hover:bg-shu-soft dark:hover:border-shu-glow dark:hover:text-shu-glow dark:hover:bg-night-line active:scale-[0.96] transition-all shadow-sm"
+				>
+					<svg
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						strokeWidth="2.25"
+						strokeLinecap="round"
+						strokeLinejoin="round"
+						className="w-6 h-6"
+						aria-hidden="true"
+					>
+						<polyline points="9 18 15 12 9 6" />
+					</svg>
+				</button>
+			</div>
 			<div className="bg-paper dark:bg-night-paper border border-ai-line dark:border-night-line rounded-lg overflow-hidden shadow-card dark:shadow-none">
 				{/* Rule heading — always visible, on both sides of the card */}
 				<div className="flex items-center justify-between gap-2 px-4 sm:px-5 py-4 border-b border-ai-line dark:border-night-line">
@@ -837,56 +883,64 @@ export default function GrammarStudy({
 				<div className="px-4 sm:px-5 pt-4 pb-4">
 					<GrammarStructure structure={point.structure} lang={lang} />
 				</div>
-
-				<FlipCard
-					flipped={flipped}
-					onToggle={() => setFlipped((f) => !f)}
-					cardKey={point.id}
-					faceClass="bg-paper dark:bg-night-paper text-left"
-					front={ruleFront}
-					back={ruleBack}
-				/>
-			</div>
-
-			<div className="flex gap-6 items-center justify-center mt-6">
-				<button
-					onClick={goPrev}
-					aria-label={T("prevCard")}
-					title={T("prevCard")}
-					className="w-14 h-14 flex items-center justify-center rounded-full border border-ai-line dark:border-night-line text-ink dark:text-night-ink hover:border-shu hover:text-shu hover:bg-shu-soft dark:hover:border-shu-glow dark:hover:text-shu-glow dark:hover:bg-night-line active:scale-[0.96] transition-all shadow-sm"
-				>
-					<svg
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						strokeWidth="2.25"
-						strokeLinecap="round"
-						strokeLinejoin="round"
-						className="w-6 h-6"
-						aria-hidden="true"
-					>
-						<polyline points="15 18 9 12 15 6" />
-					</svg>
-				</button>
-				<button
-					onClick={goNext}
-					aria-label={T("nextCard")}
-					title={T("nextCard")}
-					className="w-14 h-14 flex items-center justify-center rounded-full border border-ai-line dark:border-night-line text-ink dark:text-night-ink hover:border-shu hover:text-shu hover:bg-shu-soft dark:hover:border-shu-glow dark:hover:text-shu-glow dark:hover:bg-night-line active:scale-[0.96] transition-all shadow-sm"
-				>
-					<svg
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						strokeWidth="2.25"
-						strokeLinecap="round"
-						strokeLinejoin="round"
-						className="w-6 h-6"
-						aria-hidden="true"
-					>
-						<polyline points="9 18 15 12 9 6" />
-					</svg>
-				</button>
+				<div className="px-4 sm:px-5 pb-4">
+					{/* Front: the rule itself — structure and explanation */}
+					<div className="font-bengali text-xs font-bold uppercase tracking-wide text-shu dark:text-shu-glow mb-2">
+						{T("grammarDescription")}
+					</div>
+					<div className="overflow-y-auto pr-1">
+						<Markdown text={point.explanationMd} lang={lang} />
+					</div>
+					{/* <div className="border-t border-ai-line dark:border-night-line px-4 sm:px-5 py-3 text-center">
+								<span className="font-bengali text-xs text-ink-muted dark:text-night-ink-muted">
+									{T("tapToRevealExamples")}
+								</span>
+							</div> */}
+				</div>
+				<div className="px-4 sm:px-5 mb-4">
+					{point.examples.length > 0 ? (
+						<>
+							<div className="font-bengali text-xs font-bold uppercase tracking-wide text-shu dark:text-shu-glow mb-2">
+								{T("grammarExamples")}
+							</div>
+							<div className="space-y-3 overflow-y-auto">
+								{point.examples.map((ex, ei) => (
+									<div
+										key={ei}
+										className={
+											ei > 0
+												? "pt-3 border-t border-ai-line dark:border-night-line"
+												: ""
+										}
+									>
+										{ex.note && (
+											<div className="font-bengali text-[11px] italic text-ink-muted dark:text-night-ink-muted mb-1">
+												({ex.note})
+											</div>
+										)}
+										<div className="font-mincho text-sm text-ink dark:text-night-ink leading-snug">
+											<LeveledKanji
+												text={ex.jp}
+												level={level}
+											/>
+										</div>
+										{ex.meaningBn && (
+											<div className="font-bengali text-sm text-ink-muted dark:text-night-ink-muted mt-1">
+												{ex.meaningBn}
+											</div>
+										)}
+									</div>
+								))}
+							</div>
+						</>
+					) : (
+						<div className="text-center py-6">
+							<span className="font-bengali text-xs text-ink-muted dark:text-night-ink-muted">
+								{T("noResults")}
+							</span>
+						</div>
+					)}
+				</div>
 			</div>
 		</div>
 	);

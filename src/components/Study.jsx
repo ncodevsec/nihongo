@@ -555,7 +555,64 @@ export default function Study({
 					style={{ width: `${((index + 1) / deck.length) * 100}%` }}
 				/>
 			</div>
-
+			<div className="my-4 flex gap-6 items-center justify-center mt-6">
+				<button
+					onClick={goPrev}
+					aria-label={T("prevCard")}
+					title={T("prevCard")}
+					className="w-10 h-10 flex items-center justify-center rounded-full border border-ai-line dark:border-night-line text-ink dark:text-night-ink hover:border-shu hover:text-shu hover:bg-shu-soft dark:hover:border-shu-glow dark:hover:text-shu-glow dark:hover:bg-night-line active:scale-[0.96] transition-all shadow-sm"
+				>
+					<svg
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						strokeWidth="2.25"
+						strokeLinecap="round"
+						strokeLinejoin="round"
+						className="w-6 h-6"
+						aria-hidden="true"
+					>
+						<polyline points="15 18 9 12 15 6" />
+					</svg>
+				</button>
+				<div className="flex items-center justify-center gap-5 text-gray-300">
+					{[
+						"w-1 h-1",
+						"w-2 h-2",
+						"w-3 h-3",
+						"w-2 h-2",
+						"w-1 h-1",
+					].map((size, i) => (
+						<svg
+							key={i}
+							className={size}
+							viewBox="0 0 2 2"
+							fill="currentColor"
+						>
+							<circle cx="1" cy="1" r="1" />
+						</svg>
+					))}
+				</div>
+				<button
+					onClick={goNext}
+					aria-label={T("nextCard")}
+					title={T("nextCard")}
+					className="w-10 h-10 flex items-center justify-center rounded-full border border-ai-line dark:border-night-line text-ink dark:text-night-ink hover:border-shu hover:text-shu hover:bg-shu-soft dark:hover:border-shu-glow dark:hover:text-shu-glow dark:hover:bg-night-line active:scale-[0.96] transition-all shadow-sm"
+				>
+					<svg
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						strokeWidth="2.25"
+						strokeLinecap="round"
+						strokeLinejoin="round"
+						className="w-6 h-6"
+						aria-hidden="true"
+					>
+						<polyline points="9 18 15 12 9 6" />
+					</svg>
+				</button>
+			</div>
 			<div className="relative">
 				<button
 					onClick={() => toggleFavorite(card.id)}
@@ -612,7 +669,7 @@ export default function Study({
 				</button>
 			</div>
 
-			<div className="flex gap-6 items-center justify-center mt-8">
+			{/* <div className="flex gap-6 items-center justify-center mt-8">
 				<button
 					onClick={goPrev}
 					aria-label={T("prevCard")}
@@ -651,7 +708,7 @@ export default function Study({
 						<polyline points="9 18 15 12 9 6" />
 					</svg>
 				</button>
-			</div>
+			</div> */}
 
 			<p className="text-center font-mono text-[10px] text-ink-muted/60 dark:text-night-ink-muted/60 mt-4">
 				{T("studyHotkeys")}

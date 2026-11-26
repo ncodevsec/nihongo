@@ -102,7 +102,7 @@ export default function App() {
 						/>
 					</div>
 
-					<main className="flex-1 w-full max-w-6xl mx-auto px-3 sm:px-5 lg:px-10 pt-4 sm:pt-5 lg:pt-10 pb-28 lg:pb-12">
+					<main className="flex-1 w-full max-w-6xl mx-auto px-3 sm:px-5 lg:px-10 pt-4 sm:pt-5 lg:pt-10 pb-4 lg:pb-12">
 						<Routes>
 							<Route path="/" element={<HomePage />} />
 							<Route path="/study" element={<Navigate to={studyPath(moduleKey, level)} replace />} />
@@ -117,7 +117,7 @@ export default function App() {
 						</Routes>
 					</main>
 
-					<div className="pb-20 lg:pb-0">
+					<div className="pb-14 lg:pb-0">
 						<Footer settings={settings} moduleKey={moduleKey} level={level} />
 					</div>
 				</div>
